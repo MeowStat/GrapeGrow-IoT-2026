@@ -1,236 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vineyard Monitoring - YoloUNO</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
 
-  <body>
-    <!-- Sidebar -->
-    <div class="sidebar">
-      <div class="logo-container"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vineyard Monitoring - YoloUNO</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
 
-      <div class="nav-section">
-        <div class="nav-label">Monitor</div>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo-container">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00E676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2v1c0 6.8-5.38 12.5-12.06 13l-.94.1V20z"></path>
+        </svg>
+        <span class="brand-text">Grow<span style="color: #00E676; text-shadow: 0 0 8px rgba(0, 230, 118, 0.3);">Grape</span></span>
+      </div>
+    </div>
 
-        <div class="nav-item active" onclick="showSection('home', event)">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
-          </svg>
-          <span>Home</span>
+    <div class="nav-section">
+      <div class="nav-label">Monitor</div>
+
+      <div class="nav-item active" onclick="showSection('home', event)">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>Home</span>
+      </div>
+
+      <div class="nav-item" onclick="showSection('device', event)">
+        <svg viewBox="0 0 24 24">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <span>Actuators</span>
+      </div>
+
+      <div class="nav-label">System</div>
+
+      <div class="nav-item" onclick="showSection('info', event)">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <span>Information</span>
+      </div>
+
+      <div class="nav-item" onclick="showSection('settings', event)">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+        </svg>
+        <span>Settings</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- HOME -->
+    <div id="home" class="section fade-in">
+      <header>
+        <h1>Vineyard Monitoring</h1>
+        <p>Real-time temperature and humidity</p>
+      </header>
+
+      <div class="gauges-container">
+        <div class="gauge-card">
+          <div class="gauge-title">Temperature</div>
+          <div class="sensor-display">
+            <span id="val_temp">--</span>
+            <span class="sensor-unit">°C</span>
+          </div>
+          <div class="status-badge" id="badge_temp">--</div>
+          <div class="optimal-label">Optimal: 20 - 35 °C</div>
         </div>
 
-        <div class="nav-item" onclick="showSection('device', event)">
-          <svg viewBox="0 0 24 24">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-          </svg>
-          <span>Actuators</span>
+        <div class="gauge-card">
+          <div class="gauge-title">Humidity</div>
+          <div class="sensor-display">
+            <span id="val_humi">--</span>
+            <span class="sensor-unit">%</span>
+          </div>
+          <div class="status-badge" id="badge_humi">--</div>
+          <div class="optimal-label">Optimal: 40 - 75 %</div>
         </div>
+      </div>
 
-        <div class="nav-label">System</div>
-
-        <div class="nav-item" onclick="showSection('info', event)">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="16" x2="12" y2="12" />
-            <line x1="12" y1="8" x2="12.01" y2="8" />
-          </svg>
-          <span>Information</span>
+      <div class="gauges-container">
+        <div class="gauge-card">
+          <div class="gauge-title">Vineyard State</div>
+          <div id="val_state" class="sensor-display" style="font-size: 2.4rem;">--</div>
+          <div class="status-badge" id="badge_state">--</div>
         </div>
-
-        <div class="nav-item" onclick="showSection('settings', event)">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3" />
-            <path
-              d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"
-            />
-          </svg>
-          <span>Settings</span>
+        <div class="gauge-card">
+          <div class="gauge-title">ML Anomaly</div>
+          <div id="val_anomaly" class="sensor-display" style="font-size: 1.8rem;">--</div>
+          <div class="optimal-label" id="val_anomaly_score">Confidence: --</div>
         </div>
       </div>
     </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
-      <!-- HOME -->
-      <div id="home" class="section fade-in">
-        <header>
-          <h1>Vineyard Monitoring</h1>
-          <p>Real-time temperature and humidity</p>
-        </header>
+    <!-- ACTUATORS -->
+    <div id="device" class="section" style="display: none">
+      <header>
+        <h1>Vineyard Controls</h1>
+        <p>Spec-mandated pump &amp; fan (AUTO mode), plus user-added relays.</p>
+      </header>
 
-        <div class="gauges-container">
-          <div class="gauge-card">
-            <div class="gauge-title">Temperature</div>
-            <div
-              class="sensor-display"
-              style="font-size: 3rem; font-weight: bold; margin: 20px 0"
-            >
-              <span id="val_temp">--</span>
-              <span style="font-size: 1.5rem; color: #666">°C</span>
-            </div>
-            <div class="status-badge" id="badge_temp">--</div>
-            <div class="optimal-label">Optimal: 20 - 35 °C</div>
+      <!-- PUMP / FAN / AUTO -->
+      <div class="device-list">
+        <div class="device-card">
+          <div class="device-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
           </div>
-
-          <div class="gauge-card">
-            <div class="gauge-title">Humidity</div>
-            <div
-              class="sensor-display"
-              style="font-size: 3rem; font-weight: bold; margin: 20px 0"
-            >
-              <span id="val_humi">--</span>
-              <span style="font-size: 1.5rem; color: #666">%</span>
-            </div>
-            <div class="status-badge" id="badge_humi">--</div>
-            <div class="optimal-label">Optimal: 40 - 75 %</div>
-          </div>
+          <h3>Pump</h3>
+          <p>GPIO 7 · LED1</p>
+          <button id="btnPump" class="toggle-btn" onclick="toggleActuator('pump')">OFF</button>
         </div>
 
-        <div class="gauges-container" style="margin-top: 20px">
-          <div class="gauge-card">
-            <div class="gauge-title">Vineyard State</div>
-            <div id="val_state" style="font-size: 2.4rem; font-weight: bold; margin: 20px 0">--</div>
-            <div class="status-badge" id="badge_state">--</div>
+        <div class="device-card">
+          <div class="device-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v8m-4-4h8" />
+            </svg>
           </div>
-          <div class="gauge-card">
-            <div class="gauge-title">ML Anomaly</div>
-            <div id="val_anomaly" style="font-size: 1.6rem; font-weight: bold; margin: 20px 0">--</div>
-            <div class="optimal-label" id="val_anomaly_score">Confidence: --</div>
+          <h3>Fan</h3>
+          <p>GPIO 8 · LED2</p>
+          <button id="btnFan" class="toggle-btn" onclick="toggleActuator('fan')">OFF</button>
+        </div>
+
+        <div class="device-card">
+          <div class="device-icon">
+            <svg viewBox="0 0 24 24">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
           </div>
+          <h3>AUTO Mode</h3>
+          <p>Pump ON when RH&lt;40%</p>
+          <button id="btnAuto" class="toggle-btn" onclick="toggleAuto()">OFF</button>
         </div>
       </div>
 
-      <!-- ACTUATORS -->
-      <div id="device" class="section" style="display: none">
-        <header>
-          <h1>Vineyard Controls</h1>
-          <p>Spec-mandated pump &amp; fan (AUTO mode), plus user-added relays.</p>
-        </header>
+      <hr style="margin: 32px 0; border: none; border-top: 1px solid #E0E0E0;">
+      <h2 style="font-size: 1.1rem; font-weight: 500; margin-bottom: 16px; color: #757575;">Additional Relays</h2>
 
-        <!-- PUMP / FAN / AUTO -->
-        <div class="device-list">
-          <div class="device-card">
-            <h3>Pump (Irrigation Valve)</h3>
-            <p>GPIO 7 · LED1</p>
-            <button id="btnPump" class="toggle-btn" onclick="toggleActuator('pump')">OFF</button>
-          </div>
+      <!-- Dynamic user-added relays -->
+      <div class="device-list" id="relayContainer"></div>
+      <button class="add-relay-btn" onclick="openAddRelayDialog()" title="Add new">+</button>
+    </div>
 
-          <div class="device-card">
-            <h3>Fan / Shade Motor</h3>
-            <p>GPIO 8 · LED2</p>
-            <button id="btnFan" class="toggle-btn" onclick="toggleActuator('fan')">OFF</button>
-          </div>
+    <!-- INFO -->
+    <div id="info" class="section" style="display: none">
+      <header>
+        <h1>Yolo:Uno Information</h1>
+        <p>Hardware specifications and pinout reference.</p>
+      </header>
 
-          <div class="device-card">
-            <h3>AUTO Mode</h3>
-            <p>Pump ON when RH&lt;40%, Fan ON when RH&gt;80% (with hysteresis).</p>
-            <button id="btnAuto" class="toggle-btn" onclick="toggleAuto()">OFF</button>
+      <div class="info-container">
+        <div class="info-card image-card">
+          <h2>Board Pinout</h2>
+          <div class="image-wrapper">
+            <img src="https://shop.ohstem.vn/wp-content/uploads/2023/12/pinout-mach-yolo-uno-1024x924.png" alt="Yolo:Uno Pinout Diagram">
           </div>
         </div>
 
-        <hr style="margin: 24px 0; border-color: rgba(0,0,0,0.08)">
-        <h2 style="font-size: 1rem; margin-bottom: 10px; color: #888;">Additional Relays</h2>
-
-        <!-- Dynamic user-added relays -->
-        <div class="device-list" id="relayContainer"></div>
-        <button class="add-relay-btn" onclick="openAddRelayDialog()" title="Add new">+</button>
-      </div>
-
-      <!-- INFO -->
-      <div id="info" class="section" style="display: none">
-        <header>
-          <h1>Device Information</h1>
-          <p>System and firmware details will be displayed here.</p>
-        </header>
-      </div>
-
-      <!-- SETTINGS -->
-      <div id="settings" class="section settings-section" style="display: none">
-        <div class="settings-card">
-          <h2>Device Configuration</h2>
-          <p>Enter your Wi-Fi information and Core IoT connection below.</p>
-
-          <form id="settingsForm">
-            <div class="input-group">
-              <input
-                type="text"
-                id="ssid"
-                placeholder="Wi-Fi Name (SSID)"
-                required
-              />
-            </div>
-            <div class="input-group">
-              <input
-                type="password"
-                id="password"
-                placeholder="Wi-Fi Password"
-                required
-              />
-            </div>
-            <div class="input-group">
-              <input
-                type="text"
-                id="token"
-                placeholder="Core IoT Token"
-                required
-              />
-            </div>
-            <div class="input-group">
-              <input
-                type="text"
-                id="server"
-                placeholder="Core IoT Server"
-                required
-              />
-            </div>
-            <div class="input-group">
-              <input
-                type="number"
-                id="port"
-                placeholder="Core IoT Port"
-                required
-              />
-            </div>
-            <button type="submit" class="btn-save">Save configuration</button>
-          </form>
+        <div class="info-card">
+          <h2>System Details</h2>
+          <ul class="system-details-list">
+            <li><strong>Project:</strong> GrowGrape Monitor</li>
+            <li><strong>Board:</strong> OhStem Yolo:Uno (ESP32)</li>
+            <li><strong>Firmware:</strong> v2.1.0-stable</li>
+            <li><strong>Core:</strong> FreeRTOS</li>
+            <li><strong>Protocol:</strong> WebSocket &amp; MQTT</li>
+          </ul>
         </div>
       </div>
     </div>
 
-    <!-- DIALOG: Add Actuator -->
-    <div id="addRelayDialog" class="dialog-overlay" style="display: none">
-      <div class="dialog fade-in">
-        <h3>Add new actuator</h3>
-        <p>Enter device name and GPIO pin</p>
-        <div class="input-field">
-          <input type="text" id="relayName" placeholder="Device Name" />
-        </div>
-        <div class="input-field">
-          <input type="number" id="relayGPIO" placeholder="GPIO Pin" />
-        </div>
-        <div class="dialog-buttons">
-          <button class="confirm" onclick="saveRelay()">Save</button>
-          <button class="cancel" onclick="closeAddRelayDialog()">Cancel</button>
-        </div>
+    <!-- SETTINGS -->
+    <div id="settings" class="section settings-section" style="display: none">
+      <div class="settings-card">
+        <h2>Device Configuration</h2>
+        <p>Enter your Wi-Fi information and Core IoT connection below.</p>
+
+        <form id="settingsForm">
+          <div class="input-group">
+            <input type="text" id="ssid" placeholder="Wi-Fi Name (SSID)" required />
+          </div>
+          <div class="input-group">
+            <input type="password" id="password" placeholder="Wi-Fi Password" required />
+          </div>
+          <div class="input-group">
+            <input type="text" id="token" placeholder="Core IoT Token" required />
+          </div>
+          <div class="input-group">
+            <input type="text" id="server" placeholder="Core IoT Server" required />
+          </div>
+          <div class="input-group">
+            <input type="number" id="port" placeholder="Core IoT Port" required />
+          </div>
+          <button type="submit" class="btn-save">Save configuration</button>
+        </form>
       </div>
     </div>
+  </div>
 
-    <!-- DIALOG: Confirm Delete -->
-    <div id="confirmDeleteDialog" class="dialog-overlay" style="display: none">
-      <div class="dialog warning fade-in">
-        <h3>Confirm Deletion</h3>
-        <p>Are you sure you want to delete this device?</p>
-        <div class="dialog-buttons">
-          <button class="danger" onclick="confirmDelete()">Delete</button>
-          <button class="cancel" onclick="closeConfirmDelete()">Cancel</button>
-        </div>
+  <!-- DIALOG: Add Actuator -->
+  <div id="addRelayDialog" class="dialog-overlay" style="display: none">
+    <div class="dialog fade-in">
+      <h3>Add new actuator</h3>
+      <p>Enter device name and GPIO pin</p>
+      <div class="input-field">
+        <input type="text" id="relayName" placeholder="Device Name" />
+      </div>
+      <div class="input-field">
+        <input type="number" id="relayGPIO" placeholder="GPIO Pin" />
+      </div>
+      <div class="dialog-buttons">
+        <button class="cancel" onclick="closeAddRelayDialog()">Cancel</button>
+        <button class="confirm" onclick="saveRelay()">Save</button>
       </div>
     </div>
+  </div>
 
-    <script src="script.js"></script>
-  </body>
+  <!-- DIALOG: Confirm Delete -->
+  <div id="confirmDeleteDialog" class="dialog-overlay" style="display: none">
+    <div class="dialog warning fade-in">
+      <h3>Confirm Deletion</h3>
+      <p>Are you sure you want to delete this device?</p>
+      <div class="dialog-buttons">
+        <button class="cancel" onclick="closeConfirmDelete()">Cancel</button>
+        <button class="danger" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
 </html>
