@@ -1,0 +1,4 @@
+{
+  "normal": "{"temperature":27.20,"humidity":62.40,"vineyard_state":"NORMAL","pump_status":"ON","fan_status":"OFF","anomaly_label":"Normal","anomaly_score":0.920}",
+  "critical": "{"temperature":39.50,"humidity":88.00,"vineyard_state":"CRITICAL","pump_status":"ON","fan_status":"ON","anomaly_label":"Heat Stress","anomaly_score":0.810}"
+}
