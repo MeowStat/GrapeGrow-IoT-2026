@@ -1,6 +1,7 @@
 #include "temp_humi_monitor.h"
 #include "config.h"
 #include "vineyard_state.h"
+#include "auto_mode.h"
 
 DHT20 dht;
 LiquidCrystal_I2C lcd(33, 16, 2);
@@ -40,16 +41,9 @@ void temp_humi_monitor(void *pvParameters) {
       // AUTO mode hysteresis (FR4.4) — symmetric on/off so devices can turn back off.
       if (xSemaphoreTake(xMutexActuatorState, pdMS_TO_TICKS(100)) == pdTRUE) {
           if (autoMode) {
-              if (humidity <  AUTO_PUMP_HUMID_ON  && !led1_state) {
-                  led1_state = true;  digitalWrite(LED1_PIN, HIGH);
-              } else if (humidity >= AUTO_PUMP_HUMID_OFF && led1_state) {
-                  led1_state = false; digitalWrite(LED1_PIN, LOW);
-              }
-              if (humidity >  AUTO_FAN_HUMID_ON   && !led2_state) {
-                  led2_state = true;  digitalWrite(LED2_PIN, HIGH);
-              } else if (humidity <= AUTO_FAN_HUMID_OFF  && led2_state) {
-                  led2_state = false; digitalWrite(LED2_PIN, LOW);
-              }
+              AutoDecision ad = applyAutoHysteresis(humidity, led1_state, led2_state);
+              if (ad.pump != led1_state) { led1_state = ad.pump; digitalWrite(LED1_PIN, ad.pump ? HIGH : LOW); }
+              if (ad.fan  != led2_state) { led2_state = ad.fan;  digitalWrite(LED2_PIN, ad.fan  ? HIGH : LOW); }
           }
           xSemaphoreGive(xMutexActuatorState);
       }

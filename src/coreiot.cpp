@@ -2,6 +2,7 @@
 #include "ml_result.h"
 #include "config.h"
 #include "vineyard_state.h"
+#include "telemetry_json.h"
 
 WiFiClient espClient;
 PubSubClient client(espClient);
@@ -118,9 +119,9 @@ void coreiot_local_task(void *pvParameters) {
             last = xTaskGetTickCount();
 
             SensorData_t s = {0.0f, 0.0f};
-            MLResult_t   m = {"Unknown", 0.0f};
+            MLResult_t m = {"Unknown", 0.0f};
             xQueuePeek(xSensorQueue, &s, 0);
-            xQueuePeek(xMLQueue,     &m, 0);
+            xQueuePeek(xMLQueue, &m, 0);
 
             bool pump = false, fan = false;
             if (xSemaphoreTake(xMutexActuatorState, pdMS_TO_TICKS(100)) == pdTRUE) {
@@ -130,14 +131,12 @@ void coreiot_local_task(void *pvParameters) {
             const char* state = getVineyardState(s.temperature, s.humidity);
 
             char payload[256];
-            snprintf(payload, sizeof(payload),
-                "{\"temperature\":%.2f,\"humidity\":%.2f,"
-                "\"vineyard_state\":\"%s\","
-                "\"pump_status\":\"%s\",\"fan_status\":\"%s\","
-                "\"anomaly_label\":\"%s\",\"anomaly_score\":%.3f}",
-                s.temperature, s.humidity, state,
-                pump ? "ON" : "OFF", fan ? "ON" : "OFF",
-                m.label, m.confidence);
+            buildMqttPayload(
+                payload, sizeof(payload),
+                s.temperature, s.humidity, 
+                state, pump, fan, m.label, 
+                m.confidence
+              );
 
             String mac = WiFi.macAddress(); mac.replace(":", "");
             String topic = "devices/" + mac + "/telemetry";

@@ -2,6 +2,7 @@
 #include "global.h"
 #include "config.h"
 #include "ml_result.h"
+#include "ml_postprocess.h"
 
 namespace {
     tflite::ErrorReporter *error_reporter = nullptr;
@@ -15,12 +16,6 @@ namespace {
     // Set in setupTinyML() once tensor shape is known.
     int g_num_outputs = 1;
 }
-
-// Class labels for multi-class models (ordered to match training pipeline).
-// Unused when the pre-trained model has only 1 output.
-static const char* CLASS_LABELS[4] = {
-    "Normal", "Disease Risk", "Heat Stress", "Cold Stress"
-};
 
 void setupTinyML() {
     Serial.println("TensorFlow Lite Init....");
@@ -77,7 +72,7 @@ void tiny_ml_task(void *pvParameters) {
         }
 
         input->data.f[0] = sensorData.temperature / ML_TEMP_NORM_DIVISOR;
-        input->data.f[1] = sensorData.humidity    / ML_HUMID_NORM_DIVISOR;
+        input->data.f[1] = sensorData.humidity / ML_HUMID_NORM_DIVISOR;
 
         if (interpreter->Invoke() != kTfLiteOk) {
             error_reporter->Report("Invoke failed");
@@ -85,28 +80,7 @@ void tiny_ml_task(void *pvParameters) {
             continue;
         }
 
-        MLResult_t result = {"Normal", 0.0f};
-
-        if (g_num_outputs >= 2) {
-            int best = 0;
-            float best_score = output->data.f[0];
-            int n = (g_num_outputs < 4) ? g_num_outputs : 4;
-            for (int i = 1; i < n; i++) {
-                if (output->data.f[i] > best_score) {
-                    best_score = output->data.f[i];
-                    best = i;
-                }
-            }
-            strncpy(result.label, CLASS_LABELS[best], sizeof(result.label) - 1);
-            result.confidence = best_score;
-        } else {
-            float score = output->data.f[0];
-            const bool anomaly = score > ML_ANOMALY_THRESHOLD;
-            strncpy(result.label, anomaly ? "Anomaly" : "Normal",
-                    sizeof(result.label) - 1);
-            result.confidence = score;
-        }
-        result.label[sizeof(result.label) - 1] = '\0';
+        MLResult_t result = decideLabel(output->data.f, g_num_outputs, ML_ANOMALY_THRESHOLD);
 
         xQueueOverwrite(xMLQueue, &result);
         Serial.printf("[ML] %s (%.3f)\n", result.label, result.confidence);
