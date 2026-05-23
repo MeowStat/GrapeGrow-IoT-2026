@@ -73,15 +73,15 @@ function updateSensorState(valueId, badgeId, value, low, high) {
     if (value < low) {
         badgeEl.textContent = 'Low';
         badgeEl.className = 'status-badge badge-low';
-        valEl.style.color = '#3b82f6'; // Blue for Low
+        valEl.style.color = '#40C4FF'; // Neon Blue for Low
     } else if (value > high) {
         badgeEl.textContent = 'High';
         badgeEl.className = 'status-badge badge-high';
-        valEl.style.color = '#ef4444'; // Red for High
+        valEl.style.color = '#FF1744'; // Neon Red for High
     } else {
         badgeEl.textContent = 'OK';
         badgeEl.className = 'status-badge badge-ok';
-        valEl.style.color = '#22c55e'; // Green for OK
+        valEl.style.color = '#00E676'; // Neon Green for OK
     }
 }
 
