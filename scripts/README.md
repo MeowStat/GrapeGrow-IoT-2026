@@ -1,4 +1,4 @@
-# Phase 03 — LocalBrokerMQTT Integration Scripts
+# LocalBrokerMQTT Integration Scripts
 
 End-to-end broker replay verification without an ESP32. Publishes Phase 02 golden fixtures to a local MQTT broker and verifies the 7-field wire format.
 
